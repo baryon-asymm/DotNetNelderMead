@@ -1,0 +1,40 @@
+## .NET / Visual Studio / Rider build artifacts and caches.
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+# Test results
+[Tt]est[Rr]esult*/
+*.coverage
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+_ReSharper*/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Common settings (TFM, nullable, RollForward, the shared-contracts using) come from
+         tests/Directory.Build.props. This is a plain helper library, not a test runner. -->
+
+    <ItemGroup>
+        <PackageReference Include="DotNetOptimization.Abstractions" Version="1.0.0" />
+    </ItemGroup>
+
+</Project>

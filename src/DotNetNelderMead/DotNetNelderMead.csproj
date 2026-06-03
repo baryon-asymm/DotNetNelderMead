@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Title>DotNetNelderMead</Title>
+        <Authors>Eduard Burachek</Authors>
+        <Description>A .NET library for Nelder–Mead simplex optimization: standard and adaptive (Gao–Han 2012) coefficients, automatic restarts, bounded-domain handling, and parallel multi-start. Part of the DotNetOptimization family.</Description>
+        <Copyright>Copyright (c) Eduard Burachek, 2025</Copyright>
+        <PackageProjectUrl>https://github.com/baryon-asymm/DotNetNelderMead</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/baryon-asymm/DotNetNelderMead</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageTags>nelder-mead simplex optimization local-search .net</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <Version>1.0.0</Version>
+    </PropertyGroup>
+
+    <!-- Consumer experience: XML docs (IntelliSense) + SourceLink (step into sources from GitHub). -->
+    <PropertyGroup>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <DebugType>embedded</DebugType>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    </PropertyGroup>
+
+    <!-- Shared contracts (IFitnessFunctionEvaluator, BaseRandomProvider, RandomProvider, ISolution),
+         imported project-wide via the global using below. -->
+    <ItemGroup>
+        <PackageReference Include="DotNetOptimization.Abstractions" Version="1.0.0" />
+        <Using Include="DotNetOptimization.Abstractions" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="../../LICENSE" Pack="true" PackagePath="\" />
+        <None Include="../../README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
+    <!-- Expose internal simplex/coefficient helpers to the unit-test assembly. -->
+    <ItemGroup>
+        <InternalsVisibleTo Include="DotNetNelderMead.UnitTests" />
+    </ItemGroup>
+
+</Project>

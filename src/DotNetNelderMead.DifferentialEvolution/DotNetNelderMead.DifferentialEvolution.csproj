@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Title>DotNetNelderMead.DifferentialEvolution</Title>
+        <Authors>Eduard Burachek</Authors>
+        <Description>Hybrid / memetic integration between DotNetNelderMead and DotNetDifferentialEvolution: a Nelder–Mead local-search refiner for the DE pipeline (run every N generations) and a sequential DE→Nelder–Mead handoff.</Description>
+        <Copyright>Copyright (c) Eduard Burachek, 2025</Copyright>
+        <PackageProjectUrl>https://github.com/baryon-asymm/DotNetNelderMead</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/baryon-asymm/DotNetNelderMead</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageTags>nelder-mead differential-evolution memetic hybrid optimization .net</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <Version>1.0.0</Version>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <DebugType>embedded</DebugType>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../DotNetNelderMead/DotNetNelderMead.csproj" />
+        <PackageReference Include="DotNetDifferentialEvolution" Version="4.0.0" />
+        <Using Include="DotNetOptimization.Abstractions" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="../../LICENSE" Pack="true" PackagePath="\" />
+        <None Include="../../README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
+</Project>
